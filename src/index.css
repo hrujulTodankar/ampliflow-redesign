@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes orbitBorder {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.pill-orbit-border {
+  --border-angle: 0deg;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 200deg,
+    #38bdf8 260deg,
+    #2e3ee5 315deg,
+    #bfdbfe 348deg,
+    transparent 360deg
+  );
+  animation: orbitBorder 3s linear infinite;
+}
